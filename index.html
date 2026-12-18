@@ -95,6 +95,23 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .doc .dh img{width:80px}.doc .dh h1{margin:0;font-size:28px;font-style:italic}.doc .dh h1 b{color:#5cc2ff}.doc .dh p{margin:4px 0 0;font-size:12px;color:#cfe6ff}
 .doc .db{padding:22px 40px}.doc table td,.doc table th{border-bottom:1px solid #d9e2f0;color:#0b1a33}.doc h4{color:#0f4fc0;margin:18px 0 6px;font-size:14px;text-transform:uppercase}
 .doc .sg{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px;text-align:center;font-size:12px}.doc .sg div{border-top:1px solid #0b1a33;padding-top:6px}
+/* pré-nota */
+.pn{padding:26px 30px;font-size:11.5px;line-height:1.35}
+.pn .bx{border:1.2px solid #0b1a33;border-radius:4px;padding:4px 7px;min-height:34px}
+.pn .bx small{display:block;font-size:8.5px;font-weight:700;text-transform:uppercase;color:#4a5a75;letter-spacing:.3px}
+.pn .bx b{font-size:12px}
+.pn .r{display:grid;gap:4px;margin-bottom:4px}
+.pn .sec{font-size:9.5px;font-weight:800;text-transform:uppercase;margin:8px 0 3px;color:#0b1a33;letter-spacing:.4px}
+.pn .top{display:grid;grid-template-columns:1.55fr 1fr;gap:4px;margin-bottom:4px}
+.pn .em{display:flex;gap:12px;align-items:center}.pn .em img{width:64px;height:64px}
+.pn .em h2{margin:0;font-size:18px;font-style:italic;color:#04163a}.pn .em h2 i{color:#1e6fd9}
+.pn .ttl{text-align:center;display:flex;flex-direction:column;justify-content:center}
+.pn .ttl h3{margin:0;font-size:15px;letter-spacing:.5px}.pn .ttl .n{font-size:20px;font-weight:800;margin-top:2px}
+.pn .warn{border:2px solid #b42318;color:#b42318;text-align:center;font-weight:800;padding:6px;border-radius:4px;margin-bottom:4px;font-size:12px;letter-spacing:.3px}
+.pn table{width:100%;border-collapse:collapse;border:1.2px solid #0b1a33}.pn th{background:#e8eef8;font-size:8.5px;text-transform:uppercase;color:#0b1a33;padding:4px 6px;border:1px solid #0b1a33}
+.pn td{padding:4px 6px;border:1px solid #9aa6b8;font-size:11px;color:#0b1a33}
+.pn .ok{border-color:#127a3d;color:#127a3d}
+.pn .ass{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px;text-align:center;font-size:10px}.pn .ass div{border-top:1px solid #0b1a33;padding-top:4px}
 @media (prefers-reduced-motion:no-preference){.it,.btn{transition:border-color .15s,background .15s}}
 </style>
 </head>
@@ -343,7 +360,7 @@ F.pedido=d=>{d.itens=d.itens||[];d.eq=d.eq||{};const t=tot(d);const c=cli(d.clie
  <details class="sec" ${d.eq.modelo||d.eq.defeito?'open':''}><summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">Ordem de serviço: equipamento</summary><div class="grid g2">${fld('e_tipo','Equipamento',d.eq.tipo||'Notebook',{sel:['Notebook','Computador','Impressora','Outro']})}${fld('e_marca','Marca',d.eq.marca||'')}${fld('e_modelo','Modelo',d.eq.modelo||'')}${fld('e_serie','Nº de série',d.eq.serie||'')}${fld('e_def','Defeito relatado',d.eq.defeito||'',{ta:1})}${fld('e_est','Estado na entrada (riscos, peças faltando, acessórios)',d.eq.estado||'',{ta:1})}${fld('e_feito','O que foi feito (laudo)',d.eq.feito||'',{ta:1,full:1})}</div></details>
  <h3 class="sec">Nota fiscal</h3><div class="grid g4">${fld('p_nota','Situação',d.nota||'Não precisa',{sel:NOTA})}${fld('p_nnum','Número da NFS-e',d.notaNum||'')}${fld('p_ndata','Data de emissão',d.notaData||'',{type:'date'})}</div>
  ${fld('p_obs','Observações',d.obs||'',{ta:1})}
- <div class="bar sec"><button class="btn" data-save="pedido">Salvar</button>${d.id?`<button class="btn ghost" data-nfo>Rascunho da NFS-e</button><button class="btn ghost" data-doc="orc">PDF orçamento/OS</button><button class="btn ghost" data-doc="rec">PDF recibo</button><button class="btn ghost" data-doc="gar">PDF garantia</button><button class="btn ghost" data-txt>Copiar texto p/ WhatsApp</button>${c?.tel?`<a class="btn wa" href="${esc(wa(c.tel,pedTxt(d)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a>`:''}<button class="btn red" data-del="pedidos">Apagar</button>`:''}</div>
+ <div class="bar sec"><button class="btn" data-save="pedido">Salvar</button>${d.id?`<button class="btn ghost" data-nfo>Rascunho da NFS-e</button><button class="btn ghost" data-doc="orc">PDF orçamento/OS</button><button class="btn ghost" data-doc="pre">PDF comprovante</button><button class="btn ghost" data-doc="rec">PDF recibo</button><button class="btn ghost" data-doc="gar">PDF garantia</button><button class="btn ghost" data-txt>Copiar texto p/ WhatsApp</button>${c?.tel?`<a class="btn wa" href="${esc(wa(c.tel,pedTxt(d)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a>`:''}<button class="btn red" data-del="pedidos">Apagar</button>`:''}</div>
  ${d.id?'':'<p style="font-size:13px;color:var(--mute)">Salve primeiro para liberar os PDFs, o texto do WhatsApp e o rascunho da nota.</p>'}`};
 
 function pedTxt(p){const c=cli(p.clienteId);const t=tot(p);const tipo=p.status==='Orçamento'?'Orçamento':'Pedido';
@@ -369,12 +386,34 @@ F.nfse=d=>{const p=d.p,c=cli(p.clienteId)||{};const sv=(p.itens||[]).filter(i=>i
  ${byK.s&&byK.h?`<p class="note">Este pedido mistura software (${brl(byK.s)}) e hardware (${brl(byK.h)}). Usei o código do maior valor. Se o Emissor exigir, faça duas notas.</p>`:''}
  <p class="info">Siga a ordem do Emissor Nacional: <b>Pessoas → Serviço → Valores → Emitir</b>.</p>
  ${blk('p','1. Pessoas')}${blk('s','2. Serviço')}${blk('v','3. Valores')}
- <div class="bar sec"><a class="btn" href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener">Abrir o Emissor Nacional</a><button class="btn ghost" data-cpall>Copiar tudo</button></div>
+ <div class="bar sec"><a class="btn" href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener">Abrir o Emissor Nacional</a><button class="btn ghost" data-cpall>Copiar tudo</button><button class="btn ghost" data-predoc>PDF comprovante</button></div>
  <h3 class="sec">Depois de emitir</h3><div class="grid g2">${fld('n_num','Número da NFS-e',p.notaNum||'')}${fld('n_data','Data de emissão',p.notaData||today(),{type:'date'})}</div>
  <div class="bar sec"><button class="btn" data-nfok>Marcar como emitida</button></div>`};
 
 /* documentos PDF */
-function docHTML(kind,p){const c=cli(p.clienteId)||{};const e=cfg().empresa;const t=tot(p);
+function preNota(p){const c=cli(p.clienteId)||{};const e=cfg().empresa;const t=tot(p);const eq=p.eq||{};
+ const bx=(l,v,st='')=>`<div class="bx" ${st}><small>${l}</small><b>${esc(v||'—')}</b></div>`;const g=(cols,h)=>`<div class="r" style="grid-template-columns:${cols}">${h}</div>`;
+ const sv=(p.itens||[]).filter(i=>i.tipo==='Serviço');const kind=i=>{const x=SERV.find(s=>s.name===i.desc);return x?.k||i.k||'h'};const ks={s:0,h:0};sv.forEach(i=>ks[kind(i)]+=num(i.qtd||1)*num(i.preco));
+ const cod=sv.length?(ks.s>ks.h?cfg().codS:cfg().codH):'';const gar=garantiaAte(p);const emit=p.nota==='Emitida';const so=!sv.length;const hasP=t.prod>0;
+ return `<div class="doc"><div class="pn">
+ <div class="top"><div class="bx em"><img src="${LOGO}" alt=""><div><h2>FRF <i>Digital</i></h2><div>${esc(e.nome)} • CNPJ ${esc(e.cnpj)}</div><div>${esc(e.cidade)} • WhatsApp ${esc(e.tel)}</div><div>${esc(e.email)} • ${esc(e.insta)}</div></div></div>
+  <div class="bx ttl"><h3>COMPROVANTE DE ${so?'VENDA':'SERVIÇO'}<br>E PAGAMENTO</h3><div class="n">Nº ${esc(String(p.num).padStart(6,'0'))}</div><div>Emitido em ${esc(fd(today()))}</div></div></div>
+ <div class="sec">${so?'Vendedor':'Prestador do serviço'}</div>${g('2fr 1.2fr 1fr',bx('Nome / razão social',e.nome+' (MEI)')+bx('CNPJ',e.cnpj)+bx('Município',e.cidade))}
+ <div class="sec">${so?'Cliente':'Tomador do serviço (cliente)'}</div>${g('2fr 1.2fr 1fr',bx('Nome / razão social',c.nome||p.nome)+bx('CPF / CNPJ',c.doc)+bx('Telefone',c.tel))}
+ ${g('2fr 1fr 1.2fr',bx('Endereço',[c.end,c.bairro].filter(Boolean).join(' - '))+bx('CEP',c.cep)+bx('E-mail',c.email))}
+ <div class="sec">${so?'Dados da venda':'Dados do serviço'}</div>${g('1fr 1fr 1fr 1fr',bx('Data do pedido',fd(p.data))+bx('Data do pagamento',fd(p.dataPag))+bx('Forma de pagamento',p.pag)+(so?bx('Data da entrega',fd(p.dataEnt)):bx('Local da prestação','Manaus/AM')))}
+ ${so?g('1fr 1fr 1fr',bx('Regime','MEI • Simples Nacional')+bx('Cidade',e.cidade)+bx('Garantia até',gar?fd(gar):cfg().garantia+' dias após a entrega')):g('1fr 1fr 1fr 1fr',bx('Cód. tributação nacional',cod)+bx('Regime','MEI • Simples Nacional')+bx('ISS retido','Não')+bx('Garantia até',gar?fd(gar):cfg().garantia+' dias após a entrega'))}
+ ${eq.modelo||eq.defeito?`<div class="sec">Equipamento</div>${g('1fr 1fr 1.3fr 1fr',bx('Tipo',eq.tipo)+bx('Marca',eq.marca)+bx('Modelo',eq.modelo)+bx('Nº de série',eq.serie))}${eq.defeito||eq.feito?g('1fr 1fr',bx('Defeito relatado',eq.defeito)+bx('Serviço realizado',eq.feito)):''}`:''}
+ <div class="sec">Discriminação ${so?'dos produtos':hasP?'dos serviços e produtos':'dos serviços'}</div>
+ <table><thead><tr><th style="width:70px">Código</th><th>Descrição</th><th style="width:62px">Tipo</th><th style="width:34px">Qtd</th><th style="width:78px">Valor unit.</th><th style="width:84px">Valor total</th></tr></thead><tbody>
+ ${(p.itens||[]).map(i=>`<tr><td>${esc(i.cod||'')}</td><td>${esc(i.desc)}</td><td>${i.tipo==='Serviço'?'Serviço':'Produto'}</td><td style="text-align:center">${esc(i.qtd||1)}</td><td style="text-align:right">${brl(i.preco)}</td><td style="text-align:right">${brl(num(i.qtd||1)*num(i.preco))}</td></tr>`).join('')}
+ ${num(p.freteC)?`<tr><td></td><td>Frete / entrega</td><td>—</td><td style="text-align:center">1</td><td style="text-align:right">${brl(p.freteC)}</td><td style="text-align:right">${brl(p.freteC)}</td></tr>`:''}</tbody></table>
+ <div class="sec">Valores</div>${(()=>{const v=[];if(!so)v.push(bx('Total de serviços',brl(t.serv)));if(hasP)v.push(bx('Total de produtos',brl(t.prod)));v.push(bx('Frete',brl(p.freteC)),bx('Descontos','R$ 0,00'),bx('Valor total pago',brl(t.total),'style="background:#e8eef8"'));return g(v.map((x,i)=>i===v.length-1?'1.2fr':'1fr').join(' '),v.join(''))})()}
+ <div class="sec">Informações complementares</div><div class="bx" style="min-height:52px">${p.obs?esc(p.obs)+'<br>':''}Este comprovante registra ${so?'a venda':'o serviço'} e o pagamento do pedido nº ${esc(p.num)}. ${emit?'A nota fiscal correspondente já foi emitida.':so?'Ele não é nota fiscal.':'Ele não é nota fiscal. Se precisar da NFS-e, ela é emitida no Emissor Nacional com os dados acima e enviada ao cliente.'} Garantia de ${esc(cfg().garantia)} dias conforme o Código de Defesa do Consumidor. Peças com defeito de fabricação seguem a garantia do fabricante.</div>
+ <div class="ass"><div>${esc(e.nome)}</div><div>Recebido por (cliente)</div></div>
+ <p style="margin:18px 0 0;font-size:9px;color:#000;text-align:center">${emit?`${so?'Nota fiscal':'NFS-e'} Nº ${esc(p.notaNum||'')} emitida em ${esc(fd(p.notaData))}.`:(so?'DOCUMENTO SEM VALOR FISCAL • NÃO SUBSTITUI A NOTA FISCAL':'DOCUMENTO SEM VALOR FISCAL • NÃO SUBSTITUI A NOTA FISCAL DE SERVIÇO (NFS-e)')}</p>
+ </div></div>`}
+function docHTML(kind,p){if(kind==='pre')return preNota(p);const c=cli(p.clienteId)||{};const e=cfg().empresa;const t=tot(p);
  const ttl={orc:p.status==='Orçamento'?'ORÇAMENTO':'ORDEM DE <b>SERVIÇO</b>',rec:'<b>RECIBO</b>',gar:'TERMO DE <b>GARANTIA</b>'}[kind];
  const head=`<div class="dh"><img src="${LOGO}"><div><h1>${ttl}</h1><p>${esc(e.nome)} • CNPJ ${esc(e.cnpj)} • ${esc(e.cidade)} • WhatsApp ${esc(e.tel)}</p></div></div>`;
  const cl=`<p><b>Cliente:</b> ${esc(c.nome||'')} ${c.doc?'• '+esc(c.doc):''} ${c.tel?'• '+esc(c.tel):''}<br><b>Pedido nº:</b> ${esc(p.num)} • <b>Data:</b> ${esc(fd(p.data))}</p>`;
@@ -387,8 +426,8 @@ function docHTML(kind,p){const c=cli(p.clienteId)||{};const e=cfg().empresa;cons
  if(kind==='gar')b=cl+`<p style="background:#eef5ff;border-left:5px solid #1e6fd9;padding:12px 16px;border-radius:8px"><b>Garantia de ${esc(cfg().garantia)} dias</b> a partir da entrega${p.dataEnt?` (${esc(fd(p.dataEnt))}), válida até <b>${esc(fd(garantiaAte(p)))}</b>`:''}, conforme o Código de Defesa do Consumidor.</p><h4>Itens cobertos</h4>${tab}<h4>A garantia cobre</h4><p>• Defeito de fabricação do produto<br>• Falha no serviço realizado (o mesmo problema voltar)</p><h4>A garantia não cobre</h4><p>• Queda, impacto, líquidos, umidade ou oxidação<br>• Etiqueta ou lacre de garantia rompido ou rasurado<br>• Instalação ou conserto feito por outra pessoa<br>• Mau uso, pico de energia ou uso fora das especificações<br>• Vírus, programas instalados pelo cliente ou perda de arquivos<br>• Desgaste natural de uso</p><h4>Como acionar</h4><p>Chame no WhatsApp ${esc(e.tel)} com o número do pedido e fotos ou vídeo do defeito. O produto passa por análise. Confirmado o defeito, ele é trocado ou o serviço é refeito, sem custo.</p>`+sg;
  return `<div class="doc">${head}<div class="db">${b}</div></div>`}
 let h2p=null;
-function loadH2P(){if(window.html2pdf)return Promise.resolve();if(h2p)return h2p;h2p=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=ok;s.onerror=()=>{h2p=null;no()};document.head.appendChild(s)});return h2p}
-async function makeDoc(kind,p){const name=({orc:p.status==='Orçamento'?'orcamento':'ordem-servico',rec:'recibo',gar:'garantia'}[kind])+'-pedido-'+p.num+'.pdf';
+function loadH2P(){if(window.html2pdf)return Promise.resolve();if(h2p)return h2p;h2p=new Promise((ok,no)=>{const s=document.createElement('script');s.src=window.FRF_FIREBASE!==undefined?'html2pdf.bundle.min.js':'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=ok;s.onerror=()=>{h2p=null;no()};document.head.appendChild(s)});return h2p}
+async function makeDoc(kind,p){const name=({orc:p.status==='Orçamento'?'orcamento':'ordem-servico',rec:'recibo',gar:'garantia',pre:'comprovante'}[kind])+'-pedido-'+p.num+'.pdf';
  const dl=await getDL();if(!dl){toast('Download indisponível aqui.');return}
  toast('Gerando PDF…');const box=$('#pdfbox');box.innerHTML=docHTML(kind,p);
  try{await loadH2P();const blob=await window.html2pdf().set({margin:0,filename:name,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'px',format:[794,1123],hotfixes:['px_scaling']}}).from(box.firstElementChild).outputPdf('blob');
@@ -449,6 +488,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
      const dup=PROD.find(x=>x.code!==p.code&&fcode(x).toUpperCase()===v)||SERV.find(x=>x.frf===v);if(dup)return toast('Esse código já é de: '+(dup.name));c.codigos[p.code]=v}
    closeM();await saveCfg(c);return toast('Código salvo')}
  if(ds.doc){return makeDoc(ds.doc,S.m.d)}
+ if(ds.predoc!==undefined){return makeDoc('pre',S.m.d.p)}
  if(ds.txt!==undefined){return copy(pedTxt(S.m.d))}
  if(b.id==='cfgsave'){const c=structuredClone(cfg());for(const k of Object.keys(c.empresa).concat(['nome','cnpj','tel','email','insta','cidade']))if(document.getElementById('ce_'+k))c.empresa[k]=val('ce_'+k);
    c.margens=c.margens.map((m,i)=>[num(val('cm_a'+i)),num(val('cm_p'+i))]);c.codS=val('cc_s');c.codH=val('cc_h');c.garantia=num(val('cc_g'))||90;c.limite=num(val('cc_l'))||81000;await saveCfg(c);return toast('Configurações salvas')}
